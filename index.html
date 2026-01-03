@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Nexus ERP - A high-performance enterprise dashboard for managing Finance, Materials, Labour, and Projects with real-time analytics.">
+    <title>Nexus ERP | Enterprise Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-box">N</div>
+            <h2 style="font-weight: 700; letter-spacing: -0.5px; font-size: 1.25rem;">Nexus ERP</h2>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="menu-item">
+                <a href="#" class="menu-link active" data-target="view-overview">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Overview</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link" data-target="view-user-access">
+                    <i data-lucide="users"></i>
+                    <span>User Access</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link" data-target="view-finance">
+                    <i data-lucide="wallet"></i>
+                    <span>Finance</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link" data-target="view-materials">
+                    <i data-lucide="package"></i>
+                    <span>Materials</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link" data-target="view-labour">
+                    <i data-lucide="hard-hat"></i>
+                    <span>Labour</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link" data-target="view-projects">
+                    <i data-lucide="briefcase"></i>
+                    <span>Projects</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link" data-target="view-client-reports">
+                    <i data-lucide="file-text"></i>
+                    <span>Client Reports</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <i data-lucide="line-chart"></i>
+                    <span>Analytics</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Alex+Morgan&background=2563eb&color=fff" alt="Avatar"
+                    class="avatar">
+                <div class="user-info">
+                    <p style="font-weight: 600; font-size: 0.875rem;">Alex Morgan</p>
+                    <p style="color: #94a3b8; font-size: 0.75rem;">Administrator</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header>
+            <div class="header-left">
+                <button id="menu-toggle" class="icon-btn" style="margin-right: 10px; display: none;">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div>
+                    <h1 id="page-title">Dashboard Overview</h1>
+                    <p id="page-desc">Welcome back, here's what's happening today.</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <i data-lucide="search" style="width: 18px; color: #64748b;"></i>
+                    <input type="text" placeholder="Search modules, files, reports...">
+                </div>
+                <div class="icon-btn">
+                    <i data-lucide="bell" style="width: 20px;"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="icon-btn">
+                    <i data-lucide="settings" style="width: 20px;"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- VIEW: OVERVIEW (DASHBOARD) -->
+        <section id="view-overview" class="view-section active">
+            <!-- Stats Cards -->
+            <section class="dashboard-grid">
+                <div class="card stats-card">
+                    <div class="icon-box" style="background: #eff6ff; color: #2563eb;">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <div class="label">Total Revenue</div>
+                    <div class="value">₹24.5L</div> <!-- Indian currency as per prompt hint -->
+                    <div class="trend up">
+                        <i data-lucide="arrow-up-right" style="width: 14px;"></i>
+                        <span>12.5% vs last month</span>
+                    </div>
+                </div>
+
+                <div class="card stats-card">
+                    <div class="icon-box" style="background: #f0fdf4; color: #16a34a;">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+                    <div class="label">Active Sites</div>
+                    <div class="value">08</div>
+                    <div class="trend up">
+                        <i data-lucide="arrow-up-right" style="width: 14px;"></i>
+                        <span>2 new this month</span>
+                    </div>
+                </div>
+
+                <div class="card stats-card">
+                    <div class="icon-box" style="background: #fff7ed; color: #ea580c;">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <div class="label">Total Labour</div>
+                    <div class="value">142</div>
+                    <div class="trend down">
+                        <i data-lucide="arrow-down-right" style="width: 14px;"></i>
+                        <span>98% Attendance</span>
+                    </div>
+                </div>
+
+                <div class="card stats-card">
+                    <div class="icon-box" style="background: #faf5ff; color: #9333ea;">
+                        <i data-lucide="package"></i>
+                    </div>
+                    <div class="label">Material Stock</div>
+                    <div class="value">Optimal</div>
+                    <div class="trend up">
+                        <i data-lucide="alert-circle" style="width: 14px;"></i>
+                        <span>Cement Low @ Site B</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Cash Flow (In vs Out)</h3>
+                        <select class="icon-btn select-filter">
+                            <option>Last 6 Months</option>
+                            <option>Last Year</option>
+                        </select>
+                    </div>
+                    <div style="height: 200px; width: 100%;">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Project Stages</h3>
+                    </div>
+                    <div style="height: 200px; width: 100%; display: flex; justify-content: center;">
+                        <canvas id="projectDistribution"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Table Section -->
+            <section class="table-section">
+                <div class="table-header">
+                    <h3 class="chart-title">Active Site Milestones</h3>
+                    <button class="icon-btn"
+                        style="width: auto; padding: 0 15px; background: var(--primary); color: white; border: none;">
+                        View All Sites
+                    </button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Project Name</th>
+                            <th>Supervisor</th>
+                            <th>Timeline</th>
+                            <th>Progress</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: 500;">Skyline Heights Ph-II</td>
+                            <td>Ramesh Gupta</td>
+                            <td>Oct 12 - Dec 28</td>
+                            <td>
+                                <div
+                                    style="width: 100px; height: 6px; background: #e2e8f0; border-radius: 3px; position: relative;">
+                                    <div
+                                        style="width: 75%; height: 100%; background: var(--primary); border-radius: 3px;">
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-active">On Track</span></td>
+                            <td><i data-lucide="more-horizontal"
+                                    style="cursor: pointer; color: #64748b; width: 18px;"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 500;">Industrial Logistic Hub</td>
+                            <td>Vikram Singh</td>
+                            <td>Nov 05 - Jan 15</td>
+                            <td>
+                                <div
+                                    style="width: 100px; height: 6px; background: #e2e8f0; border-radius: 3px; position: relative;">
+                                    <div style="width: 45%; height: 100%; background: #ea580c; border-radius: 3px;">
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-pending">Foundation</span></td>
+                            <td><i data-lucide="more-horizontal"
+                                    style="cursor: pointer; color: #64748b; width: 18px;"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 500;">Green Valley Villas</td>
+                            <td>Anil Kumar</td>
+                            <td>Sep 20 - Feb 10</td>
+                            <td>
+                                <div
+                                    style="width: 100px; height: 6px; background: #e2e8f0; border-radius: 3px; position: relative;">
+                                    <div style="width: 90%; height: 100%; background: #16a34a; border-radius: 3px;">
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-active">Finishing</span></td>
+                            <td><i data-lucide="more-horizontal"
+                                    style="cursor: pointer; color: #64748b; width: 18px;"></i>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </section>
+
+        <!-- VIEW: FINANCE -->
+        <section id="view-finance" class="view-section" style="display: none;">
+            <div class="dashboard-grid">
+                <div class="card stats-card">
+                    <div class="icon-box" style="background: #f0fdf4; color: #16a34a;"><i
+                            data-lucide="arrow-down-circle"></i></div>
+                    <div class="label">Total Inflow</div>
+                    <div class="value">₹45,20,000</div>
+                </div>
+                <div class="card stats-card">
+                    <div class="icon-box" style="background: #fee2e2; color: #dc2626;"><i
+                            data-lucide="arrow-up-circle"></i></div>
+                    <div class="label">Total Outflow</div>
+                    <div class="value">₹32,10,500</div>
+                </div>
+                <div class="card stats-card">
+                    <div class="icon-box" style="background: #eff6ff; color: #2563eb;"><i data-lucide="wallet"></i>
+                    </div>
+                    <div class="label">Net Profit</div>
+                    <div class="value">₹13,09,500</div>
+                </div>
+                <div class="card stats-card">
+                    <div class="icon-box" style="background: #fff7ed; color: #ea580c;"><i data-lucide="file-text"></i>
+                    </div>
+                    <div class="label">Pending Invoices</div>
+                    <div class="value">12</div>
+                </div>
+            </div>
+            <div class="table-section">
+                <div class="table-header">
+                    <h3 class="chart-title">Recent Transactions</h3>
+                    <button class="icon-btn"
+                        style="width: auto; padding: 0 15px; background: var(--primary); color: white; border: none;">Add
+                        Record</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Jan 03, 2026</td>
+                            <td>Skyline Heights Invoice #402</td>
+                            <td>Client Payment</td>
+                            <td style="color: #16a34a;">+ ₹5,00,000</td>
+                            <td><span class="status-badge status-active">Received</span></td>
+                        </tr>
+                        <tr>
+                            <td>Jan 02, 2026</td>
+                            <td>UltraTech Cement Bulk Order</td>
+                            <td>Material Purchase</td>
+                            <td style="color: #dc2626;">- ₹2,50,000</td>
+                            <td><span class="status-badge status-active">Paid</span></td>
+                        </tr>
+                        <tr>
+                            <td>Jan 01, 2026</td>
+                            <td>Worker Wages - Dec Week 4</td>
+                            <td>Labour Cost</td>
+                            <td style="color: #dc2626;">- ₹1,20,000</td>
+                            <td><span class="status-badge status-active">Paid</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- VIEW: MATERIALS -->
+        <section id="view-materials" class="view-section" style="display: none;">
+            <div class="dashboard-grid">
+                <div class="card stats-card">
+                    <div class="label">Cement Bags</div>
+                    <div class="value">1,200</div>
+                    <div class="trend down"><span>Low Stock Warning</span></div>
+                </div>
+                <div class="card stats-card">
+                    <div class="label">Steel Bars (Tons)</div>
+                    <div class="value">45.5</div>
+                    <div class="trend up"><span>Sufficient</span></div>
+                </div>
+                <div class="card stats-card">
+                    <div class="label">Bricks (Units)</div>
+                    <div class="value">50,000</div>
+                    <div class="trend up"><span>Sufficient</span></div>
+                </div>
+                <div class="card stats-card">
+                    <div class="label">Sand (Cu. Ft.)</div>
+                    <div class="value">2,000</div>
+                    <div class="trend up"><span>Sufficient</span></div>
+                </div>
+            </div>
+            <div class="table-section">
+                <div class="table-header">
+                    <h3 class="chart-title">Inventory Status</h3>
+                    <button class="icon-btn"
+                        style="width: auto; padding: 0 15px; background: var(--primary); color: white; border: none;">Request
+                        Material</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Material Name</th>
+                            <th>Batch ID</th>
+                            <th>Assigned Site</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ACC Cement Grade 53</td>
+                            <td>#BAT-992</td>
+                            <td>Skyline Heights</td>
+                            <td>450 Bags</td>
+                            <td><span class="status-badge status-active">Available</span></td>
+                        </tr>
+                        <tr>
+                            <td>TMT Steel Bars 12mm</td>
+                            <td>#STL-221</td>
+                            <td>Industrial Hub</td>
+                            <td>12 Tons</td>
+                            <td><span class="status-badge status-delayed">Critically Low</span></td>
+                        </tr>
+                        <tr>
+                            <td>Red Clay Bricks</td>
+                            <td>#BRK-001</td>
+                            <td>Green Valley</td>
+                            <td>12,000 Units</td>
+                            <td><span class="status-badge status-active">Available</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- VIEW: LABOUR -->
+        <section id="view-labour" class="view-section" style="display: none;">
+            <div class="table-section">
+                <div class="table-header">
+                    <h3 class="chart-title">Labour Attendance & Payroll</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="icon-btn" style="width: auto; padding: 0 15px;">Export Sheet</button>
+                        <button class="icon-btn"
+                            style="width: auto; padding: 0 15px; background: var(--primary); color: white; border: none;">Add
+                            Worker</button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Worker Name</th>
+                            <th>Role</th>
+                            <th>Site Assigned</th>
+                            <th>Daily Rate</th>
+                            <th>Attendance (Today)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Rajesh Kumar</td>
+                            <td>Site Foreman</td>
+                            <td>Skyline Heights</td>
+                            <td>₹1200/day</td>
+                            <td><span class="status-badge status-active">Present</span></td>
+                        </tr>
+                        <tr>
+                            <td>Amit Paswan</td>
+                            <td>Mason</td>
+                            <td>Skyline Heights</td>
+                            <td>₹900/day</td>
+                            <td><span class="status-badge status-active">Present</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sonu Singh</td>
+                            <td>Helper</td>
+                            <td>Green Valley</td>
+                            <td>₹600/day</td>
+                            <td><span class="status-badge status-delayed">Absent</span></td>
+                        </tr>
+                        <tr>
+                            <td>Vikram Yadav</td>
+                            <td>Crane Operator</td>
+                            <td>Industrial Hub</td>
+                            <td>₹1500/day</td>
+                            <td><span class="status-badge status-pending">Late</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- VIEW: PROJECTS -->
+        <section id="view-projects" class="view-section" style="display: none;">
+            <div class="dashboard-grid">
+                <div class="card" style="grid-column: span 2;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 1rem;">
+                        <h3 class="chart-title">Skyline Heights Phase II</h3>
+                        <span class="status-badge status-active">Running</span>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.9rem;">
+                        Luxury residential complex with 4 towers. Currently in structural phase for Tower C.
+                    </p>
+                    <div
+                        style="margin-bottom: 0.5rem; display: flex; justify-content: space-between; font-size: 0.85rem;">
+                        <span>Progress</span>
+                        <span>75%</span>
+                    </div>
+                    <div
+                        style="width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin-bottom: 1rem;">
+                        <div style="width: 75%; height: 100%; background: var(--primary);"></div>
+                    </div>
+                    <div style="display: flex; gap: 15px; font-size: 0.85rem;">
+                        <span><i data-lucide="map-pin" style="width: 14px; vertical-align:middle;"></i> Sector 62,
+                            Noida</span>
+                        <span><i data-lucide="calendar" style="width: 14px; vertical-align:middle;"></i> Completion: Mar
+                            2026</span>
+                    </div>
+                </div>
+
+                <div class="card" style="grid-column: span 2;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 1rem;">
+                        <h3 class="chart-title">Industrial Logistic Hub</h3>
+                        <span class="status-badge status-pending">Delay Risk</span>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.9rem;">
+                        Warehousing unit for Swift Logistics. Foundation work delayed due to rain.
+                    </p>
+                    <div
+                        style="margin-bottom: 0.5rem; display: flex; justify-content: space-between; font-size: 0.85rem;">
+                        <span>Progress</span>
+                        <span>20%</span>
+                    </div>
+                    <div
+                        style="width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin-bottom: 1rem;">
+                        <div style="width: 20%; height: 100%; background: #ea580c;"></div>
+                    </div>
+                    <div style="display: flex; gap: 15px; font-size: 0.85rem;">
+                        <span><i data-lucide="map-pin" style="width: 14px; vertical-align:middle;"></i> Manesar,
+                            Haryana</span>
+                        <span><i data-lucide="calendar" style="width: 14px; vertical-align:middle;"></i> Completion: Aug
+                            2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: REPORT -->
+        <section id="view-client-reports" class="view-section" style="display: none;">
+            <div class="table-section">
+                <div class="table-header">
+                    <h3 class="chart-title">Client Reporting & Documents</h3>
+                    <button class="icon-btn"
+                        style="width: auto; padding: 0 15px; background: var(--primary); color: white; border: none;">Upload
+                        Report</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Document Name</th>
+                            <th>Project</th>
+                            <th>Date Uploaded</th>
+                            <th>Access</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><i data-lucide="file-text"
+                                    style="width:16px; margin-right:5px; vertical-align:text-bottom;"></i> Monthly
+                                Progress Report - Dec</td>
+                            <td>Skyline Heights</td>
+                            <td>Jan 01, 2026</td>
+                            <td>Restricted</td>
+                            <td><button
+                                    style="border:1px solid #e2e8f0; background:white; padding: 4px 10px; border-radius: 6px; cursor: pointer;">Download</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><i data-lucide="image"
+                                    style="width:16px; margin-right:5px; vertical-align:text-bottom;"></i> Site
+                                Photographs - Foundation</td>
+                            <td>Industrial Hub</td>
+                            <td>Dec 28, 2025</td>
+                            <td>Public</td>
+                            <td><button
+                                    style="border:1px solid #e2e8f0; background:white; padding: 4px 10px; border-radius: 6px; cursor: pointer;">View</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- VIEW: ACCESS -->
+        <section id="view-user-access" class="view-section" style="display: none;">
+            <div class="table-section">
+                <div class="table-header">
+                    <h3 class="chart-title">User Roles & Permissions</h3>
+                    <button class="icon-btn"
+                        style="width: auto; padding: 0 15px; background: var(--primary); color: white; border: none;">Add
+                        User</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Email</th>
+                            <th>Last Login</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <div
+                                        style="width:24px; height:24px; background:#2563eb; color:white; border-radius:50%; text-align:center; line-height:24px; font-size:10px;">
+                                        AM</div> Alex Morgan
+                                </div>
+                            </td>
+                            <td>Admin</td>
+                            <td>alex@nexuserp.com</td>
+                            <td>Active now</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <div
+                                        style="width:24px; height:24px; background:#ea580c; color:white; border-radius:50%; text-align:center; line-height:24px; font-size:10px;">
+                                        RG</div> Ramesh Gupta
+                                </div>
+                            </td>
+                            <td>Site Supervisor</td>
+                            <td>ramesh@nexuserp.com</td>
+                            <td>2 hours ago</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <div
+                                        style="width:24px; height:24px; background:#64748b; color:white; border-radius:50%; text-align:center; line-height:24px; font-size:10px;">
+                                        VS</div> Vikram Singh
+                                </div>
+                            </td>
+                            <td>Logistics Manager</td>
+                            <td>vikram@nexuserp.com</td>
+                            <td>1 day ago</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
